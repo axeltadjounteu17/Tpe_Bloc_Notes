@@ -32,6 +32,8 @@ class NoteRepository private constructor(private val context: Context) {
     private val gson = Gson()
 
     private val _notes = MutableStateFlow<List<Note>>(loadNotes())
+
+
     val notes: StateFlow<List<Note>> = _notes.asStateFlow()
 
     private fun loadNotes(): List<Note> {
